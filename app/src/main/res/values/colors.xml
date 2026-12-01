@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0B0B12</color>
+    <color name="surface">#15151F</color>
+    <color name="surface2">#1E1E2B</color>
+    <color name="stroke">#26FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="muted">#9A9AB2</color>
+    <color name="accent">#7C5CFF</color>
+    <color name="delete">#FF4D5E</color>
+    <color name="keep">#2EDB8A</color>
+    <color name="delete_soft">#1FFF4D5E</color>
+    <color name="keep_soft">#1F2EDB8A</color>
+    <color name="pill">#99000000</color>
+</resources>

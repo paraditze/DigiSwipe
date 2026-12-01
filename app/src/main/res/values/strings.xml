@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DigiSwipe</string>
+
+    <!-- Hauptansicht -->
+    <string name="remaining">%1$d übrig</string>
+    <string name="pending_apply_trash">%1$d markiert · jetzt in Papierkorb</string>
+    <string name="pending_apply_delete">%1$d markiert · jetzt löschen</string>
+    <string name="delete_cancelled">Abgebrochen – nichts wurde gelöscht</string>
+    <string name="undo_impossible">Bereits endgültig gelöscht – nicht rückgängig zu machen</string>
+    <string name="please_wait">Einen Moment …</string>
+    <string name="stamp_keep">BEHALTEN</string>
+    <string name="stamp_delete">LÖSCHEN</string>
+    <string name="done_title">Alles gesichtet</string>
+    <string name="done_text">Du bist durch deine ganze Galerie gewischt.</string>
+    <string name="restart">Nochmal von vorn</string>
+    <string name="cd_delete">Löschen</string>
+    <string name="cd_keep">Behalten</string>
+    <string name="cd_undo">Rückgängig</string>
+    <string name="cd_trash">Papierkorb</string>
+    <string name="cd_settings">Einstellungen</string>
+    <string name="cd_back">Zurück</string>
+    <string name="hint_swipe">← löschen   ·   behalten →</string>
+
+    <!-- Onboarding -->
+    <string name="step_of">Schritt %1$d von %2$d</string>
+    <string name="ob_gallery_title">Zugriff auf deine Galerie</string>
+    <string name="ob_gallery_text">DigiSwipe zeigt dir deine Bilder und Videos nacheinander. Wische nach links zum Löschen und nach rechts zum Behalten. Alles bleibt auf deinem Gerät.</string>
+    <string name="ob_gallery_btn">Zugriff erlauben</string>
+    <string name="ob_gallery_hint">Ohne Galerie-Zugriff funktioniert DigiSwipe nicht. Erlaube „Fotos und Videos“ in den App-Einstellungen.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="ob_delete_title">Löschen erlauben</string>
+    <string name="ob_delete_text">Damit Android nicht bei jedem Wisch nachfragt, braucht DigiSwipe die Berechtigung „Medienverwaltung“. Aktiviere im nächsten Fenster den Schalter und komm zurück.</string>
+    <string name="ob_delete_btn">Berechtigung erteilen</string>
+    <string name="ob_delete_skip">Später – bei jedem Löschen nachfragen</string>
+    <string name="ob_mode_title">Was passiert beim Löschen?</string>
+    <string name="ob_mode_text">Du kannst das jederzeit in den Einstellungen ändern.</string>
+    <string name="mode_trash_title">Papierkorb</string>
+    <string name="mode_trash_text">Gelöschtes landet 7 Tage im Papierkorb und kann wiederhergestellt werden. Danach wird es endgültig entfernt.</string>
+    <string name="mode_immediate_title">Sofort löschen</string>
+    <string name="mode_immediate_text">Nach links gewischt = sofort endgültig weg. Kein Wiederherstellen möglich.</string>
+    <string name="ob_start">Los geht\'s</string>
+
+    <!-- Papierkorb -->
+    <string name="trash_title">Papierkorb</string>
+    <string name="trash_info">Elemente werden nach %1$d Tagen endgültig gelöscht. Tippe ein Element an, um es wiederherzustellen.</string>
+    <string name="trash_info_immediate">Sofort-Löschen ist aktiv. Hier liegen nur Elemente von früher.</string>
+    <string name="trash_empty">Der Papierkorb ist leer</string>
+    <string name="restore">Wiederherstellen</string>
+    <string name="restore_all">Alle wiederherstellen</string>
+    <string name="empty_trash">Leeren</string>
+    <string name="delete_forever">Endgültig löschen</string>
+    <string name="empty_trash_title">Papierkorb leeren?</string>
+    <string name="empty_trash_message">%1$d Elemente werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="days_left_today">heute</string>
+    <plurals name="days_left">
+        <item quantity="one">noch %1$d Tag</item>
+        <item quantity="other">noch %1$d Tage</item>
+    </plurals>
+
+    <!-- Einstellungen -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_delete">Beim Löschen</string>
+    <string name="settings_mode_trash">In den Papierkorb verschieben</string>
+    <string name="settings_mode_immediate">Sofort endgültig löschen</string>
+    <string name="settings_days">Aufbewahrung im Papierkorb</string>
+    <string name="settings_days_hint">Danach wird beim nächsten App-Start endgültig gelöscht.</string>
+    <string name="settings_manage">Löschen ohne Nachfrage</string>
+    <string name="manage_on">Aktiv – Android fragt nicht bei jedem Wisch nach.</string>
+    <string name="manage_off">Aus – Android fragt beim Löschen jedes Mal nach (gesammelt alle 10 Elemente).</string>
+    <string name="allow">Erlauben</string>
+    <string name="change">Ändern</string>
+    <string name="settings_access">Galerie-Zugriff</string>
+    <string name="settings_access_text">Welche Fotos und Videos DigiSwipe sehen darf.</string>
+    <string name="settings_progress">Fortschritt</string>
+    <string name="settings_progress_text">Behaltene Elemente tauchen nicht erneut auf. Zurücksetzen, um alles noch einmal durchzugehen.</string>
+    <string name="reset">Fortschritt zurücksetzen</string>
+    <string name="reset_title">Fortschritt zurücksetzen?</string>
+    <string name="reset_message">Alle behaltenen Bilder und Videos werden dir erneut angezeigt.</string>
+    <string name="reset_confirm">Zurücksetzen</string>
+    <string name="reset_done">Fortschritt zurückgesetzt</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="not_supported">Auf diesem Gerät nicht verfügbar</string>
+    <string name="version_text">DigiSwipe %1$s</string>
+</resources>
