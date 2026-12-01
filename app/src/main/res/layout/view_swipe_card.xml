@@ -1,90 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <ImageView
-        android:id="@+id/card_image"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:importantForAccessibility="no"
-        android:scaleType="fitCenter" />
-
-    <TextureView
-        android:id="@+id/card_video"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:alpha="0" />
-
     <View
-        android:layout_width="match_parent"
-        android:layout_height="96dp"
-        android:layout_gravity="bottom"
-        android:background="@drawable/bg_scrim_bottom" />
-
-    <TextView
-        android:id="@+id/stamp_keep"
-        style="@style/DS.Stamp"
+        android:id="@+id/card_glow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="top|start"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="32dp"
-        android:background="@drawable/bg_stamp_keep"
-        android:rotation="-14"
-        android:text="@string/stamp_keep"
-        android:textColor="@color/keep" />
+        android:layout_gravity="center" />
 
-    <TextView
-        android:id="@+id/stamp_delete"
-        style="@style/DS.Stamp"
+    <FrameLayout
+        android:id="@+id/card_content"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="24dp"
-        android:background="@drawable/bg_stamp_delete"
-        android:rotation="14"
-        android:text="@string/stamp_delete"
-        android:textColor="@color/delete" />
-
-    <LinearLayout
-        android:id="@+id/video_badge"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|start"
-        android:layout_margin="16dp"
-        android:background="@drawable/bg_pill"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="4dp"
-        android:paddingEnd="12dp"
-        android:paddingBottom="4dp"
-        android:visibility="gone">
+        android:layout_gravity="center"
+        android:background="@color/surface2">
 
         <ImageView
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:id="@+id/card_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_play" />
+            android:scaleType="centerCrop" />
 
-        <TextView
-            android:id="@+id/video_duration"
+        <TextureView
+            android:id="@+id/card_video"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0" />
+
+        <View
+            android:id="@+id/card_tint"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0" />
+
+        <ImageView
+            android:id="@+id/card_action"
+            android:layout_width="92dp"
+            android:layout_height="92dp"
+            android:layout_gravity="center"
+            android:alpha="0"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_check" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_scrim_bottom" />
+
+        <LinearLayout
+            android:id="@+id/video_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:textColor="@color/white"
-            android:textSize="13sp" />
-    </LinearLayout>
+            android:layout_gravity="bottom|start"
+            android:layout_margin="14dp"
+            android:background="@drawable/bg_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone">
 
-    <ImageView
-        android:id="@+id/mute_icon"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="14dp"
-        android:background="@drawable/bg_pill"
-        android:importantForAccessibility="no"
-        android:padding="8dp"
-        android:src="@drawable/ic_volume_off"
-        android:visibility="gone" />
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_play" />
+
+            <TextView
+                android:id="@+id/video_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/mute_icon"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_pill"
+            android:importantForAccessibility="no"
+            android:padding="8dp"
+            android:src="@drawable/ic_volume_off"
+            android:visibility="gone" />
+    </FrameLayout>
 </merge>

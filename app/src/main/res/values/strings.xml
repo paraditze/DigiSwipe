@@ -82,4 +82,25 @@
     <string name="cancel">Abbrechen</string>
     <string name="not_supported">Auf diesem Gerät nicht verfügbar</string>
     <string name="version_text">DigiSwipe %1$s</string>
+
+    <!-- Duplikate -->
+    <string name="cd_duplicates">Duplikate finden</string>
+    <string name="find_duplicates">Duplikate finden</string>
+    <string name="dup_title">Duplikate</string>
+    <string name="dup_info">Das beste Bild jeder Gruppe (höchste Auflösung) bleibt automatisch erhalten. Tippe auf ein Bild, um es umzuschalten.</string>
+    <string name="dup_mode_exact">Fast identisch</string>
+    <string name="dup_mode_similar">Auch ähnliche</string>
+    <string name="dup_preparing">Galerie wird vorbereitet …</string>
+    <string name="dup_scanning">Analysiere %1$d von %2$d</string>
+    <string name="dup_none">Keine Duplikate gefunden – deine Galerie ist sauber.</string>
+    <string name="dup_best">Bestes</string>
+    <string name="dup_group_images">%1$d gleiche Bilder</string>
+    <string name="dup_group_videos">%1$d gleiche Videos</string>
+    <string name="dup_summary">%1$d Gruppen · %2$d markiert · %3$s</string>
+    <string name="dup_apply_trash">In Papierkorb</string>
+    <string name="dup_apply_delete">Löschen</string>
+    <string name="dup_confirm_title">Duplikate entfernen?</string>
+    <string name="dup_confirm_trash">%1$d Elemente kommen in den Papierkorb und werden nach %2$d Tagen endgültig gelöscht.</string>
+    <string name="dup_confirm_delete">%1$d Elemente werden sofort endgültig gelöscht.</string>
+    <string name="dup_done">Erledigt</string>
 </resources>

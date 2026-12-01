@@ -26,8 +26,14 @@ data class MediaItem(
     val dateMillis: Long,
     val size: Long,
     val durationMs: Long,
+    val width: Int = 0,
+    val height: Int = 0,
 ) {
     val uri: Uri get() = uriFor(id, isVideo)
+
+    /** Seitenverhältnis Breite/Höhe (bereits gedreht), Standard 3:4. */
+    val aspect: Float
+        get() = if (width > 0 && height > 0) width.toFloat() / height else 0.75f
 
     companion object {
         fun uriFor(id: Long, isVideo: Boolean): Uri {
@@ -51,6 +57,9 @@ object MediaRepo {
         MediaStore.MediaColumns.DATE_ADDED,
         MediaStore.MediaColumns.SIZE,
         MediaStore.MediaColumns.DURATION,
+        MediaStore.MediaColumns.WIDTH,
+        MediaStore.MediaColumns.HEIGHT,
+        MediaStore.MediaColumns.ORIENTATION,
     )
 
     /** Alle Bilder + Videos, neueste zuerst. trashedOnly = nur Elemente im System-Papierkorb. */
@@ -86,9 +95,16 @@ object MediaRepo {
                 val iAdded = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_ADDED)
                 val iSize = c.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
                 val iDur = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DURATION)
+                val iW = c.getColumnIndexOrThrow(MediaStore.MediaColumns.WIDTH)
+                val iH = c.getColumnIndexOrThrow(MediaStore.MediaColumns.HEIGHT)
+                val iOr = c.getColumnIndexOrThrow(MediaStore.MediaColumns.ORIENTATION)
                 while (c.moveToNext()) {
                     val taken = if (c.isNull(iTaken)) 0L else c.getLong(iTaken)
                     val date = if (taken > 0) taken else c.getLong(iAdded) * 1000L
+                    val rw = if (c.isNull(iW)) 0 else c.getInt(iW)
+                    val rh = if (c.isNull(iH)) 0 else c.getInt(iH)
+                    val orient = if (c.isNull(iOr)) 0 else c.getInt(iOr)
+                    val swap = orient == 90 || orient == 270
                     result.add(
                         MediaItem(
                             id = c.getLong(iId),
@@ -97,6 +113,8 @@ object MediaRepo {
                             dateMillis = date,
                             size = if (c.isNull(iSize)) 0L else c.getLong(iSize),
                             durationMs = if (c.isNull(iDur)) 0L else c.getLong(iDur),
+                            width = if (swap) rh else rw,
+                            height = if (swap) rw else rh,
                         )
                     )
                 }

@@ -1,227 +1,273 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
-    android:clipChildren="false"
-    android:clipToPadding="false"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical">
+    android:background="@color/bg">
+
+    <!-- Unscharfer Stimmungs-Hintergrund aus dem aktuellen Bild -->
+    <ImageView
+        android:id="@+id/ambient_a"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <ImageView
+        android:id="@+id/ambient_b"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_scrim_screen" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="22dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="12dp"
-        android:paddingBottom="6dp">
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="24dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="12dp">
 
-            <TextView
-                style="@style/DS.Title"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/app_name" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/counter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/muted"
-                android:textSize="13sp" />
-        </LinearLayout>
+                <TextView
+                    style="@style/DS.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name" />
 
-        <FrameLayout
-            android:layout_width="48dp"
-            android:layout_height="48dp">
+                <TextView
+                    android:id="@+id/counter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
 
             <ImageButton
-                android:id="@+id/btn_trash"
+                android:id="@+id/btn_duplicates"
                 style="@style/DS.IconButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:contentDescription="@string/cd_trash"
-                android:src="@drawable/ic_delete" />
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:contentDescription="@string/cd_duplicates"
+                android:src="@drawable/ic_copy" />
 
-            <TextView
-                android:id="@+id/trash_badge"
-                android:layout_width="wrap_content"
-                android:layout_height="18dp"
-                android:layout_gravity="top|end"
-                android:layout_marginTop="4dp"
-                android:layout_marginEnd="2dp"
-                android:background="@drawable/bg_badge"
-                android:gravity="center"
-                android:minWidth="18dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
-                android:textColor="@color/white"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
-        </FrameLayout>
+            <FrameLayout
+                android:layout_width="46dp"
+                android:layout_height="46dp">
 
-        <ImageButton
-            android:id="@+id/btn_settings"
-            style="@style/DS.IconButton"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/cd_settings"
-            android:src="@drawable/ic_settings" />
-    </LinearLayout>
+                <ImageButton
+                    android:id="@+id/btn_trash"
+                    style="@style/DS.IconButton"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:contentDescription="@string/cd_trash"
+                    android:src="@drawable/ic_delete" />
 
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:paddingStart="16dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="6dp">
+                <TextView
+                    android:id="@+id/trash_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="17dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/bg_badge"
+                    android:gravity="center"
+                    android:minWidth="17dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </FrameLayout>
 
-        <zone.yni.digiswipe.SwipeCardView
-            android:id="@+id/back_card"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="invisible" />
-
-        <zone.yni.digiswipe.SwipeCardView
-            android:id="@+id/top_card"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:elevation="6dp"
-            android:visibility="invisible" />
-
-        <LinearLayout
-            android:id="@+id/empty_view"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="32dp"
-            android:visibility="gone">
-
-            <ImageView
-                android:layout_width="88dp"
-                android:layout_height="88dp"
-                android:background="@drawable/bg_round_accent"
-                android:importantForAccessibility="no"
-                android:padding="24dp"
-                android:src="@drawable/ic_check" />
-
-            <TextView
-                style="@style/DS.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/done_title"
-                android:textSize="22sp" />
-
-            <TextView
-                style="@style/DS.Body"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center"
-                android:text="@string/done_text" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_restart"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/restart" />
+            <ImageButton
+                android:id="@+id/btn_settings"
+                style="@style/DS.IconButton"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:contentDescription="@string/cd_settings"
+                android:src="@drawable/ic_settings" />
         </LinearLayout>
 
-        <ProgressBar
-            android:id="@+id/loading"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_gravity="center"
-            android:indeterminateTint="@color/accent" />
-    </FrameLayout>
+        <!-- Bühne: aktuelle Karte zentral, nächste rechts angeschnitten -->
+        <FrameLayout
+            android:id="@+id/stage"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false">
 
-    <TextView
-        android:id="@+id/info"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:gravity="center"
-        android:textColor="@color/muted"
-        android:textSize="13sp" />
+            <zone.yni.digiswipe.SwipeCardView
+                android:id="@+id/card_c"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
 
-    <TextView
-        android:id="@+id/pending_chip"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/bg_chip"
-        android:paddingStart="16dp"
-        android:paddingTop="7dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="7dp"
-        android:textColor="@color/white"
-        android:textSize="13sp"
-        android:visibility="gone" />
+            <zone.yni.digiswipe.SwipeCardView
+                android:id="@+id/card_b"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingTop="16dp"
-        android:paddingBottom="26dp">
+            <zone.yni.digiswipe.SwipeCardView
+                android:id="@+id/card_a"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
 
-        <ImageButton
-            android:id="@+id/btn_delete"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:background="@drawable/bg_round_delete"
-            android:contentDescription="@string/cd_delete"
-            android:elevation="10dp"
-            android:outlineAmbientShadowColor="@color/delete"
-            android:outlineSpotShadowColor="@color/delete"
-            android:padding="20dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_close" />
+            <LinearLayout
+                android:id="@+id/empty_view"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="32dp"
+                android:visibility="gone">
 
-        <ImageButton
-            android:id="@+id/btn_undo"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="30dp"
-            android:layout_marginEnd="30dp"
-            android:background="@drawable/bg_round_neutral"
-            android:contentDescription="@string/cd_undo"
-            android:padding="14dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_undo" />
+                <ImageView
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:background="@drawable/bg_round_accent"
+                    android:importantForAccessibility="no"
+                    android:padding="24dp"
+                    android:src="@drawable/ic_check" />
 
-        <ImageButton
-            android:id="@+id/btn_keep"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:background="@drawable/bg_round_keep"
-            android:contentDescription="@string/cd_keep"
-            android:elevation="10dp"
-            android:outlineAmbientShadowColor="@color/keep"
-            android:outlineSpotShadowColor="@color/keep"
-            android:padding="20dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_check" />
+                <TextView
+                    style="@style/DS.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/done_title"
+                    android:textSize="22sp" />
+
+                <TextView
+                    style="@style/DS.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="@string/done_text" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_empty_duplicates"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:text="@string/find_duplicates"
+                    app:icon="@drawable/ic_copy"
+                    app:iconTint="@color/white" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_restart"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/restart"
+                    android:textColor="@color/muted" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/loading"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/accent" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/muted"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/pending_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_chip"
+            android:paddingStart="16dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="7dp"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingTop="18dp"
+            android:paddingBottom="28dp">
+
+            <ImageButton
+                android:id="@+id/btn_delete"
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:background="@drawable/bg_round_delete"
+                android:contentDescription="@string/cd_delete"
+                android:elevation="8dp"
+                android:outlineAmbientShadowColor="@color/delete"
+                android:outlineSpotShadowColor="@color/delete"
+                android:padding="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_close" />
+
+            <ImageButton
+                android:id="@+id/btn_undo"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="32dp"
+                android:layout_marginEnd="32dp"
+                android:background="@drawable/bg_round_glass"
+                android:contentDescription="@string/cd_undo"
+                android:padding="13dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_undo" />
+
+            <ImageButton
+                android:id="@+id/btn_keep"
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:background="@drawable/bg_round_keep"
+                android:contentDescription="@string/cd_keep"
+                android:elevation="8dp"
+                android:outlineAmbientShadowColor="@color/keep"
+                android:outlineSpotShadowColor="@color/keep"
+                android:padding="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_check" />
+        </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>

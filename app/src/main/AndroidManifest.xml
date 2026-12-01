@@ -44,6 +44,11 @@
             android:screenOrientation="portrait" />
 
         <activity
+            android:name=".DuplicatesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".SettingsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
